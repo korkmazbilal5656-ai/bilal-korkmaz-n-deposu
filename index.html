@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilal Korkmaz | Full Stack Developer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at 65% 15%, #0c2342 0%, #050d1a 55%, #040912 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .kapsayici {
+      width: 90%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .ust-bar {
+      border-bottom: 1px solid #13233a;
+      background-color: rgba(5, 13, 26, 0.85);
+    }
+
+    .ust-menu {
+      width: 90%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .menu-linkler {
+      display: flex;
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .menu-linkler a {
+      color: #94a3b8;
+      font-size: 13.5px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .menu-linkler a:hover {
+      color: #38bdf8;
+    }
+
+    .mobil-btn {
+      display: none;
+      background-color: #0d1c31;
+      color: #ffffff;
+      border: 1px solid #1e3350;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 72px 0 64px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+    }
+
+    .hero-sol {
+      flex: 1.15;
+      max-width: 580px;
+    }
+
+    .ust-rozet {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #38bdf8;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .mavi-nokta {
+      width: 8px;
+      height: 8px;
+      background-color: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    .ana-baslik {
+      font-size: 56px;
+      font-weight: bold;
+      line-height: 1.08;
+      margin: 0 0 22px 0;
+      letter-spacing: -1.2px;
+    }
+
+    .turkuaz-yazi {
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-aciklama {
+      font-size: 15.5px;
+      color: #94a3b8;
+      line-height: 1.65;
+      margin: 0 0 28px 0;
+      max-width: 500px;
+    }
+
+    .butonlar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .parlak-buton {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      color: #04101f;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+      transition: 0.25s;
+    }
+
+    .parlak-buton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.55);
+    }
+
+    .koyu-buton {
+      background-color: #0b1626;
+      color: #e2e8f0;
+      border: 1px solid #1e3350;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.25s;
+    }
+
+    .koyu-buton:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .hero-sag {
+      flex: 0.85;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .kod-penceresi {
+      width: 100%;
+      max-width: 370px;
+      background-color: #0a1628;
+      border: 1px solid #1b3152;
+      border-radius: 18px;
+      padding: 20px 24px 24px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .pencere-noktalar {
+      display: flex;
+      gap: 7px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #152844;
+    }
+
+    .pencere-noktalar span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #334155;
+    }
+
+    .kod-metni {
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .kod-anahtar { color: #60a5fa; }
+    .kod-deger   { color: #2dd4bf; }
+
+    .bolum {
+      padding: 52px 0;
+    }
+
+    .bolum-no {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #38bdf8;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+    }
+
+    .bolum-baslik {
+      font-size: 36px;
+      font-weight: bold;
+      line-height: 1.2;
+      margin: 0 0 12px 0;
+    }
+
+    .bolum-aciklama {
+      font-size: 14.5px;
+      color: #94a3b8;
+      margin: 0 0 28px 0;
+    }
+
+    .hakkimda-satir {
+      display: flex;
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .hakkimda-kutu {
+      flex: 1.35;
+      background-color: #0a1628;
+      border: 1px solid #172a46;
+      border-radius: 16px;
+      padding: 28px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .istatistik-grid {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .mini-kutu {
+      flex: 1 1 45%;
+      background-color: #0a1628;
+      border: 1px solid #172a46;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mini-kutu h4 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: #38bdf8;
+    }
+
+    .mini-kutu span {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .teknoloji-satir {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .tek-kart {
+      flex: 1;
+      min-width: 210px;
+      background-color: #0a1628;
+      border: 1px solid #172a46;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .tek-kart:hover {
+      border-color: #38bdf8;
+      transform: translateY(-5px);
+    }
+
+    .tek-ikon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 16px auto;
+      border-radius: 12px;
+      background-color: #0f2542;
+      border: 1px solid #1e3f6b;
+      color: #38bdf8;
+      font-weight: bold;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tek-kart h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+    }
+
+    .tek-kart p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .proje-satir {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .proje-kart {
+      flex: 1;
+      min-width: 280px;
+      background-color: #0a1628;
+      border: 1px solid #172a46;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .proje-kart:hover {
+      border-color: #38bdf8;
+      transform: translateY(-6px);
+    }
+
+    .proje-ust {
+      height: 135px;
+      background: radial-gradient(circle, #13325b 0%, #0b182c 75%);
+      border-bottom: 1px solid #172a46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #38bdf8;
+    }
+
+    .proje-alt {
+      padding: 22px;
+    }
+
+    .proje-alt h3 {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+    }
+
+    .proje-alt p {
+      margin: 0 0 16px 0;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .etiketler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .etiketler span {
+      background-color: #0f233d;
+      border: 1px solid #1d3b63;
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 5px 11px;
+      border-radius: 20px;
+    }
+
+    .iletisim-kutu {
+      margin: 30px 0 60px 0;
+      background: radial-gradient(circle at 80% 50%, #0f294a 0%, #0a1628 70%);
+      border: 1px solid #1b3152;
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .iletisim-sol {
+      max-width: 560px;
+    }
+
+    .iletisim-sol h2 {
+      font-size: 34px;
+      margin: 8px 0 12px 0;
+    }
+
+    .iletisim-sol p {
+      font-size: 14.5px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin: 0 0 22px 0;
+    }
+
+    .sosyal-butonlar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sosyal-hap {
+      background-color: #081221;
+      border: 1px solid #1c3252;
+      color: #cbd5e1;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .sosyal-hap:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .alt-bilgi {
+      border-top: 1px solid #13233a;
+      padding: 22px 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .alt-ic {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .mobil-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .menu-linkler {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background-color: #0a1628;
+        border: 1px solid #1b3152;
+        border-radius: 14px;
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 20;
+      }
+      .menu-linkler.acik { display: flex; }
+      .hero { flex-direction: column; align-items: flex-start; padding: 42px 0; }
+      .hero-sag { width: 100%; justify-content: flex-start; }
+      .kod-penceresi { max-width: 100%; }
+      .ana-baslik { font-size: 40px; }
+      .hakkimda-satir { flex-direction: column; }
+      .iletisim-kutu { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ust-bar">
+    <div class="ust-menu">
+      <a href="#" class="logo">BİLAL<span>.DEV</span></a>
+
+      <button class="mobil-btn" onclick="menuAcKapat()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="menu-linkler" id="menu-listesi">
+        <li><a href="#">Hakkımda</a></li>
+        <li><a href="#">Yetenekler</a></li>
+        <li><a href="#">Projeler</a></li>
+        <li><a href="#">İletişim</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kapsayici">
+
+    <div class="hero">
+      <div class="hero-sol">
+        <div class="ust-rozet">
+          <span class="mavi-nokta"></span> MERHABA, BEN BİLAL KORKMAZ
+        </div>
+
+        <h1 class="ana-baslik">
+          Fikirleri<br>
+          <span class="turkuaz-yazi">dijital<br>deneyimlere</span><br>
+          dönüştürüyorum.
+        </h1>
+
+        <p class="hero-aciklama">
+          Full Stack Developer olarak modern, işlevsel ve kullanıcı odaklı web projeleri geliştiriyorum. Tasarımdan geliştirmeye kadar dijital fikirleri hayata geçirmeyi seviyorum.
+        </p>
+
+        <div class="butonlar">
+          <a href="#" class="parlak-buton">Projelerimi incele <span>↗</span></a>
+          <a href="#" class="koyu-buton">İletişime geç</a>
+        </div>
+      </div>
+
+      <div class="hero-sag">
+        <div class="kod-penceresi">
+          <div class="pencere-noktalar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="kod-metni">
+            <span class="kod-anahtar">const</span> developer = {<br>
+            &nbsp;&nbsp;name: <span class="kod-deger">'Bilal Korkmaz'</span>,<br>
+            &nbsp;&nbsp;role: <span class="kod-deger">'Full Stack Developer'</span>,<br>
+            &nbsp;&nbsp;skills: [<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="kod-deger">'HTML'</span>, <span class="kod-deger">'CSS'</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="kod-deger">'JavaScript'</span>, <span class="kod-deger">'React'</span><br>
+            &nbsp;&nbsp;],<br>
+            &nbsp;&nbsp;mindset: <span class="kod-deger">'Always learning'</span><br>
+            };<br><br>
+            <span class="kod-anahtar">while</span> (true) {<br>
+            &nbsp;&nbsp;buildSomethingGreat();<br>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bolum">
+      <div class="bolum-no">01 / HAKKIMDA</div>
+      <h2 class="bolum-baslik">
+        Merakla öğreniyor,<br>
+        <span class="turkuaz-yazi">üreterek gelişiyorum.</span>
+      </h2>
+
+      <div class="hakkimda-satir">
+        <div class="hakkimda-kutu">
+          Ben Bilal Korkmaz. Web geliştirme alanında kendimi geliştiren bir Full Stack Developer'ım. Kullanışlı arayüzler oluşturmak, web teknolojilerini keşfetmek ve fikirleri çalışan projelere dönüştürmek benim için heyecan verici. Her projede yeni şeyler öğrenmeye ve daha iyi çözümler üretmeye odaklanıyorum.
+        </div>
+
+        <div class="istatistik-grid">
+          <div class="mini-kutu">
+            <h4>Full Stack</h4>
+            <span>Geliştirme alanı</span>
+          </div>
+          <div class="mini-kutu">
+            <h4>4 teknoloji</h4>
+            <span>Öne çıkan yetenek</span>
+          </div>
+          <div class="mini-kutu">
+            <h4>Meraklı</h4>
+            <span>Öğrenme yaklaşımı</span>
+          </div>
+          <div class="mini-kutu">
+            <h4>Üretken</h4>
+            <span>Çalışma odağı</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bolum">
+      <div class="bolum-no">02 / YETENEKLER</div>
+      <h2 class="bolum-baslik">Kullandığım <span class="turkuaz-yazi">teknolojiler.</span></h2>
+      <p class="bolum-aciklama">Projelerimde kullandığım ve geliştirmeye devam ettiğim temel web teknolojileri.</p>
+
+      <div class="teknoloji-satir">
+        <div class="tek-kart">
+          <div class="tek-ikon">5</div>
+          <h3>HTML</h3>
+          <p>Semantik ve erişilebilir yapı</p>
+        </div>
+
+        <div class="tek-kart">
+          <div class="tek-ikon">#</div>
+          <h3>CSS</h3>
+          <p>Responsive ve modern arayüzler</p>
+        </div>
+
+        <div class="tek-kart">
+          <div class="tek-ikon">JS</div>
+          <h3>JavaScript</h3>
+          <p>Etkileşimli web deneyimleri</p>
+        </div>
+
+        <div class="tek-kart">
+          <div class="tek-ikon">⚛</div>
+          <h3>React</h3>
+          <p>Bileşen tabanlı arayüzler</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bolum">
+      <div class="bolum-no">03 / PROJELER</div>
+      <h2 class="bolum-baslik">Seçili <span class="turkuaz-yazi">çalışmalarım.</span></h2>
+      <p class="bolum-aciklama">Buraya kendi projelerini, ekran görüntülerini ve GitHub bağlantılarını ekleyebilirsin.</p>
+
+      <div class="proje-satir">
+        <div class="proje-kart">
+          <div class="proje-ust"><i class="fa-regular fa-window-maximize"></i></div>
+          <div class="proje-alt">
+            <h3>Kişisel Portfolyo</h3>
+            <p>Kişisel bilgileri, yetenekleri ve çalışmaları sergilemek için tasarlanmış responsive portfolyo.</p>
+            <div class="etiketler">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proje-kart">
+          <div class="proje-ust"><i class="fa-regular fa-gem"></i></div>
+          <div class="proje-alt">
+            <h3>E-Ticaret Arayüzü</h3>
+            <p>Ürünlerin sergilendiği, sade ve kullanıcı dostu bir alışveriş arayüzü konsepti.</p>
+            <div class="etiketler">
+              <span>React</span><span>CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proje-kart">
+          <div class="proje-ust"><i class="fa-solid fa-table-cells-large"></i></div>
+          <div class="proje-alt">
+            <h3>Yönetim Paneli</h3>
+            <p>Verileri ve temel uygulama işlevlerini tek ekranda sunan dashboard konsepti.</p>
+            <div class="etiketler">
+              <span>JavaScript</span><span>React</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="iletisim-kutu">
+      <div class="iletisim-sol">
+        <div class="bolum-no">04 / İLETİŞİM</div>
+        <h2>Bir fikrin mi var?</h2>
+        <p>Yeni projeler, iş birlikleri veya sadece merhaba demek için benimle bağlantı kurabilirsin.</p>
+        <div class="sosyal-butonlar">
+          <a href="#" class="sosyal-hap">GitHub ↗</a>
+          <a href="#" class="sosyal-hap">LinkedIn ↗</a>
+          <a href="#" class="sosyal-hap">Instagram ↗</a>
+        </div>
+      </div>
+
+      <a href="#" class="parlak-buton">E-posta gönder <span>↗</span></a>
+    </div>
+
+  </div>
+
+  <div class="alt-bilgi">
+    <div class="kapsayici alt-ic">
+      <span>&copy; 2026 Bilal Korkmaz. Tüm hakları saklıdır.</span>
+      <span>Fikirden koda, tutkuyla.</span>
+    </div>
+  </div>
+
+  <script>
+    function menuAcKapat() {
+      var menu = document.getElementById('menu-listesi');
+      menu.classList.toggle('acik');
+    }
+  </script>
+
+</body>
+</html>
